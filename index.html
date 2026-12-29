@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="ne"><head><meta charset="utf-8">
+<title>कथा रेकर्ड</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex"><meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#b3132b">
+<style>
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;font:18px/1.6 "Kohinoor Devanagari","Noto Sans Devanagari",-apple-system,sans-serif;color:#1d1416;background:#fff;-webkit-text-size-adjust:100%}
+button,input{font:inherit;color:inherit}button{cursor:pointer;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid #ffc83d;outline-offset:3px}
+#top{background:#b3132b;color:#fff;padding:calc(18px + env(safe-area-inset-top)) 20px 24px;text-align:center}
+label{display:block;font-size:16px;text-align:left}
+input{width:100%;min-height:50px;font-size:19px;padding:6px 14px;border:1px solid #c9b3b7;border-radius:10px;background:#fff;color:#1d1416}
+#chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-height:186px;overflow-y:auto;padding:6px 4px}
+#chips button,#nf button{min-height:48px;padding:4px 18px;border-radius:24px;border:1px solid #ffffff8c;background:#ffffff1f;color:#fff;font-size:18px;max-width:100%}
+#chips button[aria-pressed=true]{background:#fff;color:#8f1024;font-weight:700;border-color:#fff}#chips .new{border-style:dashed;background:none}#chips button:disabled{opacity:.5}#chips button[aria-pressed=true]:disabled{opacity:1}
+#nf{margin-top:10px}#nf div{display:flex;gap:8px}#nf input{flex:1}#nf button{border-radius:10px;background:#ffc83d;color:#3b0a12;border:0;font-weight:700}
+#go{width:210px;height:210px;border-radius:50%;border:0;background:#fff;color:#8f1024;font-size:27px;font-weight:700;line-height:1.35;margin:26px auto 16px;display:block;box-shadow:0 0 0 calc(var(--v,0)*34px) #ffffff47}
+#go small{display:block;font-size:16px;font-weight:400}
+#go.on{background:#ffc83d;color:#3b0a12}#go:disabled{opacity:.6}
+#time{font-size:34px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.2}
+#msg{min-height:3.2em}
+#list{padding:18px 20px calc(24px + env(safe-area-inset-bottom));max-width:640px;margin:auto}
+h2{font-size:20px;margin:0 0 4px}
+.r{display:grid;grid-template-columns:1fr auto;gap:2px 12px;align-items:center;padding:12px 0;border-bottom:1px solid #e6d9db}
+.r b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.r span{font-size:16px;color:#6d5c60}.r .ok{color:#1a6b3c}.r .bad{color:#a30f26;font-weight:600}.r button.again{grid-column:1/-1;grid-row:auto;justify-self:start;color:#8f1024}
+.r button{grid-row:span 2;grid-column:2;grid-row-start:1;min-height:46px;padding:4px 16px;border:1px solid #c9b3b7;border-radius:10px;background:#fff}
+#lib{max-width:860px;margin:auto;padding:20px 20px calc(40px + env(safe-area-inset-bottom));font-family:-apple-system,"Segoe UI",Roboto,"Kohinoor Devanagari","Nirmala UI","Noto Sans Devanagari",sans-serif}
+#lib header{background:#b3132b;color:#fff;margin:-20px calc(50% - 50vw) 20px;padding:calc(20px + env(safe-area-inset-top)) max(20px,calc(50vw - 410px)) 22px}
+#lib h1{margin:0;font-size:30px;line-height:1.3}#sum{margin:4px 0 14px}
+.acts{display:flex;flex-wrap:wrap;gap:10px}
+.acts button,.acts a,.row button{display:inline-flex;align-items:center;min-height:46px;padding:4px 16px;border:1px solid #c9b3b7;border-radius:10px;background:#fff;color:#8f1024;font-size:17px;text-decoration:none}
+button:disabled{opacity:.55}
+#af input{flex:1 1 220px;width:auto}#chs section{padding:18px 0 10px;border-bottom:1px solid #d9c5c9}#chs h2{font-size:24px;margin-bottom:8px}
+.row{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;padding:8px 0}.row p{flex:1 1 220px;margin:0;font-size:16px}.row em{font-style:normal;display:block;color:#6d5c60}.row .bad{color:#a30f26;font-weight:600}.row .ok{color:#1a6b3c}
+#chs details{margin:8px 0}#chs summary{min-height:44px;padding:8px 0;cursor:pointer;color:#8f1024}.txt{font-size:19px;line-height:1.85;max-width:38em}
+#setup{max-width:560px;margin:auto;padding:28px 20px;font-family:-apple-system,"Segoe UI",sans-serif}
+#setup h1{font-size:28px;line-height:1.2;margin:0 0 8px}#setup label{margin:16px 0 4px}
+#setup button{min-height:48px;margin:18px 0;padding:6px 20px;border:0;border-radius:10px;background:#b3132b;color:#fff;font-weight:600}
+#link,#link2{overflow-wrap:anywhere;padding:12px;background:#fbeaec;border-radius:10px;font-size:16px;user-select:all;-webkit-user-select:all}
+</style></head><body>
+
+<div id="app" hidden>
+  <div id="top">
+    <div id="cl">अध्याय छान्नुहोस्</div>
+    <div id="chips" role="group" aria-labelledby="cl"></div>
+    <form id="nf" hidden><label for="chap">नयाँ अध्यायको नाम</label><div><input id="chap" autocomplete="off" maxlength="60" placeholder="जस्तै, मेरो बाल्यकाल"><button>राख्नुहोस्</button></div></form>
+    <button id="go"><span id="gone">बोल्नुहोस्</span><small id="gosub">थिचेर सुरु गर्नुहोस्</small></button>
+    <div id="time">00:00</div>
+    <div id="msg" role="status"></div>
+  </div>
+  <div id="list"><h2 id="lh">रेकर्डहरू</h2><div id="rows"></div></div>
+  <audio id="player" playsinline></audio>
+</div>
+
+<div id="lib" lang="en" hidden>
+  <header><h1 lang="ne">पुस्तकका अध्यायहरू</h1><div id="sum" role="status">Loading</div>
+  <div class="acts"><button id="whole" disabled>Download whole book in Word</button><button id="allagain" hidden>Transcribe all missing</button><button id="fresh">Refresh</button><a id="drive" target="_blank" rel="noopener" hidden>Open Drive folder</a></div></header>
+  <form id="af" class="acts"><input id="an" aria-label="New chapter name" placeholder="New chapter name" maxlength="60" autocomplete="off"><button>Add chapter</button></form>
+  <div id="chs"></div><audio id="lp"></audio>
+</div>
+
+<div id="setup" lang="en" hidden>
+  <h1>Make the links</h1>
+  <p>For the person putting the book together. If you were asked to record, open the full link that was sent to you.</p>
+  <label for="u">Web app URL from Apps Script</label><input id="u" autocomplete="off" autocapitalize="off" placeholder="https://script.google.com/macros/s/…/exec">
+  <label for="k">Recording key from the script's log</label><input id="k" autocomplete="off" autocapitalize="off">
+  <label for="k2">Library key from the script's log</label><input id="k2" autocomplete="off" autocapitalize="off">
+  <button id="make">Check and make links</button>
+  <div id="sm" role="status"></div>
+  <div id="links" hidden><p><b>For the speaker.</b> Records, and shows which recordings have text.</p><p id="link"></p>
+  <p><b>For reading and downloading.</b> Opens every chapter on a phone or computer. Anyone with this link can read the whole book and play the recordings.</p><p id="link2"></p></div>
+</div>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+/* A recording is split at a quiet moment after SPLIT seconds, or at HARD seconds at the latest. */
+const SPLIT=300,HARD=420,KEEP=3*864e5;
+const api=s=>'https://script.google.com/macros/s/'+s+'/exec';
+const N=n=>String(n).replace(/\d/g,d=>'०१२३४५६७८९'[d]),two=n=>String(n).padStart(2,'0');
+const clock=s=>N(two(Math.floor(s/60))+':'+two(Math.floor(s%60)));
+let conf=null;
+{const h=new URLSearchParams(location.hash.slice(1));let s=h.get('s'),k=h.get('k'),v=h.has('v');
+ try{if(s&&k){if(!v)localStorage.setItem('rec-conf',JSON.stringify([s,k]))}else if(!location.hash)[s,k]=JSON.parse(localStorage.getItem('rec-conf')||'[]')}catch{}
+ if(/^[\w-]{20,}$/.test(s||'')&&k)conf={s,k,v}}
+
+async function call(c,body){
+  const a=new AbortController(),t=setTimeout(()=>a.abort(),600000);
+  try{const r=await fetch(api(c.s),{method:'POST',body:JSON.stringify({key:c.k,...body}),signal:a.signal});
+    const j=JSON.parse(await r.text());if(!j.ok)throw Object.assign(new Error(j.error||'failed'),{told:true});return j}
+  finally{clearTimeout(t)}
+}
+
+const WHY={limit:'the free daily or per-minute limit was reached',busy:'the transcription service was busy',key:'the Gemini key is missing or not working',silent:'no speech was heard',audio:'the audio could not be read',cut:'the text stopped early',doc:'the text could not be written to the Google Doc'};
+if(!conf){
+  $('setup').hidden=false;
+  $('make').onclick=async()=>{
+    const s=($('u').value.match(/\/s\/([\w-]{20,})\/exec/)||[])[1],k=$('k').value.trim(),k2=$('k2').value.trim();$('links').hidden=true;
+    if(!s||!k||!k2)return $('sm').textContent='Paste the URL that ends in /exec, and both keys.';
+    $('sm').textContent='Checking';
+    try{const a=await call({s,k},{do:'ping'}),b=await call({s,k:k2},{do:'ping'});if(a.library||!b.library)return $('sm').textContent='The two keys are swapped. Exchange them and try again.';
+      const base=location.origin+location.pathname+'#s='+s;$('sm').textContent='Both keys work. Keep these links private.';
+      $('link').textContent=base+'&k='+k;$('link2').textContent=base+'&k='+k2+'&v';$('links').hidden=false}
+    catch(e){$('sm').textContent=e.told?'The script answered, but a key does not match. Copy both again from the log.':'The script did not answer. In its deployment, set "Who has access" to Anyone, then try again.'}
+  };
+}else if(conf.v){
+$('lib').hidden=false;document.title='Book chapters';
+const E=(t,x,c)=>{const e=document.createElement(t);if(x)e.textContent=x;if(c)e.className=c;return e};
+let D=null,busy=new Set(),P=$('lp'),pUrl='',pBtn=null;
+const missing=()=>D?D.chapters.flatMap(c=>c.recs).filter(r=>r.state!=='done'):[];
+const label=r=>r.state==='done'?['Transcribed','ok']:r.state==='working'||busy.has(r.id)?['Transcribing now','']:r.state==='waiting'?['Not yet transcribed','bad']:['Not yet transcribed, because '+(WHY[r.why]||'of this error: '+(r.detail||'unknown')),'bad'];
+async function load(){$('fresh').disabled=true;try{D=await call(conf,{do:'list'});draw()}catch(e){$('sum').textContent=e.told?'This link no longer works. Ask for a new one.':'Could not load. Check the internet connection, then press Refresh.'}$('fresh').disabled=false}
+function draw(){
+  const m=missing(),all=D.chapters.flatMap(c=>c.recs),open=new Set([...document.querySelectorAll('#chs details[open]')].map(d=>d.dataset.c));
+  $('sum').textContent=!all.length?'No recordings yet.':m.length?`${m.length} of ${all.length} recordings not yet transcribed. The audio is safe in Drive.`:all.length===1?'The recording is transcribed.':`All ${all.length} recordings are transcribed.`;
+  $('allagain').hidden=!m.length;$('whole').disabled=!all.some(r=>r.state==='done');if(D.folder.startsWith('https://')){$('drive').href=D.folder;$('drive').hidden=false}
+  $('chs').replaceChildren(...D.chapters.map(c=>{const s=E('section'),h=E('h2',c.name),a=E('div','','acts'),has=c.recs.some(r=>r.state==='done');h.lang='ne';
+    const w=E('button','Download Word');w.disabled=!has;w.onclick=()=>word(c.name,w);a.append(w);
+    if(c.doc.startsWith('https://')){const l=E('a','Edit in Google Docs');l.href=c.doc;l.target='_blank';l.rel='noopener';a.append(l)}
+    s.append(h,a);if(!c.recs.length)s.append(E('p','No recordings yet.'));
+    for(const r of c.recs){const d=E('div','','row'),p=E('p',new Date(r.start).toLocaleString([], {dateStyle:'medium',timeStyle:'short'})+(r.part>1?', part '+r.part:'')+', '+Math.floor(r.ms/60000)+':'+two(Math.floor(r.ms/1000)%60)),[t,k]=label(r);
+      p.append(E('em',t,k));d.append(p);
+      if(r.state!=='done'){const b=E('button','Transcribe again');if(r.state==='waiting')b.textContent='Transcribe now';b.disabled=busy.has(r.id)||r.state==='working';b.onclick=()=>again([r]);d.append(b)}
+      const l=E('button','Play');l.onclick=()=>play(r,l);d.append(l);s.append(d)}
+    if(has){const d=E('details');d.dataset.c=c.name;d.append(E('summary','Read the text'));const x=E('div','','txt');x.lang='ne';d.append(x);
+      d.ontoggle=async()=>{if(!d.open||x.childNodes.length)return;x.textContent='Loading';try{const b=await call(conf,{do:'book',chapter:c.name});x.replaceChildren(...b.chapters[0].paras.map(t=>E('p',t)))}catch{x.textContent='Could not load the text. Close and open this again.'}};
+      if(open.has(c.name))d.open=true;s.append(d)}
+    return s}))
+}
+async function again(l){l.forEach(r=>busy.add(r.id));draw();
+  for(const r of l){try{Object.assign(r,(await call(conf,{do:'transcribe',id:r.id})).rec)}catch{}busy.delete(r.id);draw()}
+  await load()}
+async function play(r,b){if(pBtn===b&&!P.paused){P.pause();return}P.pause();b.textContent='Loading';
+  try{const a=await call(conf,{do:'audio',id:r.id});if(pUrl)URL.revokeObjectURL(pUrl);pUrl=URL.createObjectURL(new Blob([Uint8Array.from(atob(a.data),c=>c.charCodeAt(0))],{type:a.type}));
+    P.src=pUrl;pBtn=b;P.onpause=P.onended=()=>b.textContent='Play';await P.play();b.textContent='Pause'}
+  catch(e){b.textContent=e?.name==='NotAllowedError'?'Play':'Cannot play here';if(e?.name==='NotAllowedError'){pBtn=b;b.textContent='Ready, press again';b.onclick=()=>{b.onclick=()=>play(r,b);P.play();b.textContent='Pause'}}}}
+async function word(chapter,b){const t=b.textContent;b.disabled=true;b.textContent='Preparing';
+  try{const x=await call(conf,{do:'book',chapter}),l=x.chapters.filter(c=>c.paras.length);
+    if(l.length){const a=document.createElement('a'),u=URL.createObjectURL(docx(l));a.href=u;a.download=(chapter||'पुस्तक').replace(/[#&']/g,' ')+'.docx';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);b.textContent=t}else b.textContent='No text yet'}
+  catch{b.textContent='Failed, try again'}b.disabled=false}
+const X=s=>s.replace(/[^\t\n\r\u0020-\uD7FF\uE000-\uFFFD\u{10000}-\u{10FFFF}]/gu,'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function zip(files){
+  const tab=Array.from({length:256},(_,n)=>{for(let k=0;k<8;k++)n=n&1?0xEDB88320^(n>>>1):n>>>1;return n>>>0}),enc=new TextEncoder(),out=[],cd=[];let off=0,cl=0;
+  const crc=b=>{let c=~0;for(const x of b)c=tab[(c^x)&255]^(c>>>8);return ~c>>>0};
+  const rec=(sig,f)=>{const b=new Uint8Array(f.reduce((a,[n])=>a+n,4)),d=new DataView(b.buffer);d.setUint32(0,sig,true);let p=4;for(const [n,v] of f){n===2?d.setUint16(p,v,true):d.setUint32(p,v,true);p+=n}return b};
+  for(const [n,s] of files){const nm=enc.encode(n),b=enc.encode(s),c=crc(b),base=[[2,20],[2,0x800],[2,0],[2,0],[2,33],[4,c],[4,b.length],[4,b.length],[2,nm.length],[2,0]];
+    const h=rec(0x04034b50,base);out.push(h,nm,b);const e=rec(0x02014b50,[[2,20],...base,[2,0],[2,0],[2,0],[4,0],[4,off]]);cd.push(e,nm);cl+=e.length+nm.length;off+=h.length+nm.length+b.length}
+  return new Blob([...out,...cd,rec(0x06054b50,[[2,0],[2,0],[2,files.length],[2,files.length],[4,cl],[4,off],[2,0]])],{type:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'})
+}
+function docx(chs){
+  const W='xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"',P='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>',R='http://schemas.openxmlformats.org/officeDocument/2006/relationships',O='application/vnd.openxmlformats-officedocument.wordprocessingml.';
+  const para=(s,st)=>`<w:p>${st?`<w:pPr><w:pStyle w:val="${st}"/></w:pPr>`:''}<w:r><w:rPr><w:cs/></w:rPr><w:t xml:space="preserve">${X(s)}</w:t></w:r></w:p>`;
+  const style=(id,n,ppr,sz)=>`<w:style w:type="paragraph" w:styleId="${id}"><w:name w:val="${n}"/><w:basedOn w:val="Normal"/><w:next w:val="Normal"/><w:qFormat/><w:pPr>${ppr}</w:pPr><w:rPr><w:b/><w:bCs/><w:sz w:val="${sz}"/><w:szCs w:val="${sz}"/></w:rPr></w:style>`;
+  const body=chs.map(c=>para(c.title,'Heading1')+c.paras.map(s=>para(s)).join('')).join('');
+  return zip([['[Content_Types].xml',P+`<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="${O}document.main+xml"/><Override PartName="/word/styles.xml" ContentType="${O}styles+xml"/></Types>`],
+  ['_rels/.rels',P+`<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="${R}/officeDocument" Target="word/document.xml"/></Relationships>`],
+  ['word/_rels/document.xml.rels',P+`<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="${R}/styles" Target="styles.xml"/></Relationships>`],
+  ['word/styles.xml',P+`<w:styles ${W}><w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="Nirmala UI" w:hAnsi="Nirmala UI" w:cs="Nirmala UI"/><w:sz w:val="24"/><w:szCs w:val="24"/><w:lang w:val="ne-NP" w:bidi="ne-NP"/></w:rPr></w:rPrDefault><w:pPrDefault><w:pPr><w:spacing w:after="160" w:line="360" w:lineRule="auto"/></w:pPr></w:pPrDefault></w:docDefaults><w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/><w:qFormat/></w:style>${style('Title','Title','<w:spacing w:before="2400" w:after="480"/><w:jc w:val="center"/>',56)}${style('Heading1','heading 1','<w:keepNext/><w:pageBreakBefore/><w:spacing w:after="320"/><w:outlineLvl w:val="0"/>',36)}</w:styles>`],
+  ['word/document.xml',P+`<w:document ${W}><w:body>${body}<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1440" w:right="1440" w:bottom="1440" w:left="1440" w:header="708" w:footer="708" w:gutter="0"/></w:sectPr></w:body></w:document>`]])
+}
+$('af').onsubmit=async e=>{e.preventDefault();const v=$('an').value.trim();if(!v)return;try{await call(conf,{do:'add',chapter:v});$('an').value='';await load()}catch{$('sum').textContent='The chapter was not added. Try again.'}};
+$('fresh').onclick=load;$('whole').onclick=()=>word('',$('whole'));$('allagain').onclick=()=>again(missing().filter(r=>!busy.has(r.id)));
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!busy.size&&P.paused)load()});load();
+}else{
+$('app').hidden=false;
+let db;const req=r=>new Promise((a,b)=>{r.onsuccess=()=>a(r.result);r.onerror=()=>b(r.error)});
+const opened=new Promise((a,b)=>{const r=indexedDB.open('katha',1);r.onupgradeneeded=()=>{r.result.createObjectStore('recs',{keyPath:'id'});r.result.createObjectStore('chunks',{keyPath:['id','n']})};r.onsuccess=()=>a(db=r.result);r.onerror=()=>b(r.error)});
+const st=(n,m='readonly')=>db.transaction(n,m).objectStore(n);
+const put=(n,o)=>new Promise((a,b)=>{const t=db.transaction(n,'readwrite');t.objectStore(n).put(o);t.oncomplete=()=>a();t.onerror=t.onabort=()=>b(t.error)});
+const range=id=>IDBKeyRange.bound([id,0],[id,Infinity]);
+const audio=async r=>new Blob((await req(st('chunks').getAll(range(r.id)))).map(c=>c.buf),{type:r.mime.split(';')[0]});
+
+/* ---------- Chapters ---------- */
+let chapter='',names=[],asking=false;const bare=s=>s.normalize('NFC').toLowerCase().replace(/[^\p{L}\p{M}\p{N}]/gu,'');
+try{names=JSON.parse(localStorage.getItem('rec-chaps')||'[]');chapter=localStorage.getItem('rec-chap')||''}catch{}
+function keep(){try{localStorage.setItem('rec-chaps',JSON.stringify(names));localStorage.setItem('rec-chap',chapter)}catch{}}
+function chips(){
+  const mk=(t,f)=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.disabled=!!mr;b.onclick=f;return b};
+  $('chips').replaceChildren(...names.map(n=>{const b=mk(n,()=>{chapter=n;asking=false;keep();chips()});b.setAttribute('aria-pressed',n===chapter);return b}),(()=>{const b=mk('+ नयाँ अध्याय',()=>{asking=!asking;chips();if(asking)$('chap').focus()});b.className='new';return b})());
+  $('nf').hidden=!asking||!!mr;const on=$('chips').querySelector('[aria-pressed=true]');if(on)$('chips').scrollTop=Math.max(0,on.offsetTop-$('chips').offsetTop-60)}
+function addName(){const v=$('chap').value.replace(/\s+/g,' ').trim();if(!v||!bare(v))return;chapter=names.find(n=>bare(n)===bare(v))||v;if(!names.includes(chapter))names.push(chapter);$('chap').value='';asking=false;keep();chips()}
+$('nf').onsubmit=e=>{e.preventDefault();$('chap').blur();addName()};
+async function chaps(){if(mr)return;try{const l=(await call(conf,{do:'chapters'})).chapters,mine=(await req(st('recs').getAll())).filter(r=>r.state!=='sent').map(r=>r.chapter);
+  /* keep names the script has not heard of yet, if they are in use or chosen */
+  names=[...l,...names.filter(n=>!l.some(x=>bare(x)===bare(n))&&(mine.includes(n)||n===chapter))];if(chapter)chapter=names.find(n=>bare(n)===bare(chapter))||chapter;keep();if(!mr)chips()}catch{}}
+
+/* ---------- Recording ---------- */
+let stream=null,mr=null,now=null,ctx=null,an=null,buf=null,lock=null,part=0,began=0,quiet=0,silent=0,raf=0,busy=false,base='';
+const say=t=>$('msg').textContent=t;
+const READY='थिचेर बोल्नुहोस्। बोलिसकेपछि रेकर्ड आफैँ पठाइन्छ।';
+function ui(on){$('go').classList.toggle('on',on);$('gone').textContent=on?'रोक्नुहोस्':'बोल्नुहोस्';$('gosub').textContent=on?'रेकर्ड हुँदैछ':'थिचेर सुरु गर्नुहोस्';chips();if(!on){$('go').style.setProperty('--v',0)}}
+function piece(){
+  const mime=['audio/mp4;codecs=mp4a.40.2','audio/mp4','audio/webm;codecs=opus','audio/webm','audio/ogg;codecs=opus'].find(m=>MediaRecorder.isTypeSupported(m))||'';
+  const r=new MediaRecorder(stream,{...(mime&&{mimeType:mime}),audioBitsPerSecond:64000});
+  const id=Date.now().toString(36)+Math.random().toString(36).slice(2,6),rec={id,name:`${base} part ${++part} ${id.slice(-4)}`,chapter,start:Date.now(),part,ms:0,mime:r.mimeType||mime||'audio/mp4',state:'rec',last:Date.now()};
+  let n=0,chain=put('recs',rec),bad=false;
+  r.ondataavailable=e=>{if(!e.data.size)return;const i=n++,b=e.data;
+    chain=chain.then(async()=>{await put('chunks',{id,n:i,buf:await b.arrayBuffer()});rec.last=Date.now();rec.ms=rec.last-rec.start;await put('recs',rec)}).catch(()=>{if(!bad){bad=true;say('फोनमा ठाउँ पुगेन। रेकर्ड रोकियो।');stop()}})};
+  r.onstop=()=>{const ms=Date.now()-rec.start;chain=chain.then(async()=>{rec.ms=ms;rec.state=n?'wait':'empty';if(n)await put('recs',rec);else await req(st('recs','readwrite').delete(id));await rows();send()}).catch(()=>{})};
+  r.start(4000);mr=r;now=rec
+}
+async function start(){
+  if(busy||mr)return;if(asking)addName();asking=false;busy=true;$('player').pause();say('माइक खुल्दैछ…');
+  try{
+    try{ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();ctx.resume()}catch{}
+    stream=await navigator.mediaDevices.getUserMedia({audio:{channelCount:1,echoCancellation:false,noiseSuppression:true,autoGainControl:true}});
+    const d=new Date();base=`${d.getFullYear()}-${two(d.getMonth()+1)}-${two(d.getDate())} ${two(d.getHours())}${two(d.getMinutes())} ${chapter||'recording'}`;
+    part=0;began=Date.now();quiet=silent=0;piece();
+    const t=stream.getAudioTracks()[0];t.onended=()=>stop('फोनले माइक बन्द गर्‍यो। त्यहाँसम्मको रेकर्ड सुरक्षित छ। फेरि थिच्नुहोस्।');
+    try{const src=ctx.createMediaStreamSource(stream);an=ctx.createAnalyser();an.fftSize=1024;src.connect(an);buf=new Uint8Array(an.fftSize)}catch{an=null}
+    try{lock=await navigator.wakeLock?.request('screen')}catch{}
+    ui(true);say('सुन्दैछु। फोनको स्क्रिन खुला राख्नुहोस्।');tick()
+  }catch(e){
+    stream?.getTracks().forEach(t=>t.stop());stream=mr=null;ui(false);
+    say(e?.name==='NotAllowedError'?'माइक चलाउन अनुमति चाहिन्छ। पेज फेरि खोलेर "Allow" थिच्नुहोस्।':'माइक खुलेन। पेज फेरि खोलेर प्रयास गर्नुहोस्।')}
+  busy=false
+}
+let prev=0;
+function tick(){
+  if(!mr)return;const t=Date.now(),dt=Math.min(t-(prev||t),500);prev=t;
+  $('time').textContent=clock((t-began)/1000);
+  if(an&&ctx.state==='running'){an.getByteTimeDomainData(buf);let p=0;for(const x of buf)p=Math.max(p,Math.abs(x-128));const v=p/128;
+    $('go').style.setProperty('--v',Math.min(1,v*2.5).toFixed(2));quiet=v<.04?quiet+dt:0;silent=v<.012?silent+dt:0;
+    if(silent>8000)say('आवाज सुनिएन। फोन नजिक ल्याएर बोल्नुहोस्।');else if($('msg').textContent.startsWith('आवाज'))say('सुन्दैछु। फोनको स्क्रिन खुला राख्नुहोस्।')}
+  const s=(t-now.start)/1000;
+  if((s>SPLIT&&quiet>600)||s>HARD){const old=mr;old.stop();try{piece()}catch{mr=null;stop('रेकर्ड रोकियो। फेरि थिच्नुहोस्।');return}}
+  clearTimeout(raf);raf=setTimeout(tick,80)
+}
+function stop(why){
+  const r=mr;mr=null;clearTimeout(raf);prev=0;if(r&&r.state!=='inactive')try{r.stop()}catch{}
+  stream?.getTracks().forEach(t=>{t.onended=null;t.stop()});stream=null;an=null;try{lock?.release()}catch{}lock=null;ui(false);say(why||'रेकर्ड भयो। पठाउँदैछु।')
+}
+$('go').onclick=()=>mr?stop():start();
+/* iPhones silence the microphone once the page is hidden, so finish and keep what there is. */
+document.addEventListener('visibilitychange',()=>{if(document.hidden){if(mr)stop('पेज बन्द हुँदा रेकर्ड रोकियो। त्यहाँसम्मको आवाज सुरक्षित छ। फेरि थिच्नुहोस्।')}else{tidy();send();check();chaps()}});
+addEventListener('pagehide',()=>{if(mr)stop()});
+
+/* ---------- Sending ---------- */
+let sending=false,trouble='';
+const b64=b=>new Promise((a,c)=>{const f=new FileReader();f.onload=()=>a(f.result.slice(f.result.indexOf(',')+1));f.onerror=()=>c(f.error);f.readAsDataURL(b)});
+async function send(){
+  if(sending||!db)return;sending=true;
+  try{for(;;){
+    const r=(await req(st('recs').getAll())).filter(r=>r.state==='wait').sort((a,b)=>a.start-b.start)[0];if(!r)break;
+    now2=r.id;await rows();const b=await audio(r);
+    const j=await call(conf,{do:'upload',id:r.id,name:r.name,chapter:r.chapter,start:r.start,part:r.part,ms:r.ms,ext:r.mime.includes('webm')?'webm':r.mime.includes('ogg')?'ogg':'m4a',data:await b64(b)});
+    if(j.size!==b.size)throw new Error('size');
+    r.state='sent';r.text='waiting';r.sentAt=Date.now();await put('recs',r);trouble='';if(!mr)say('आवाज सुरक्षित भयो। अब लेख्दैछु।');write(r.id)}
+  }catch(e){trouble=e.told?'पठाउन मिलेन। लिङ्क पठाउने व्यक्तिलाई खबर गर्नुहोस्।':'इन्टरनेट आएपछि आफैँ पठाइन्छ।';if(!mr)say(trouble)}
+  now2='';sending=false;rows()
+}
+let now2='';
+/* Ask for the text. The audio is already safe in Drive, and the script also tries by itself later. */
+const writing=new Set();
+async function note(x){const r=await req(st('recs').get(x.id));if(r&&r.state==='sent'&&(r.text!==x.state||r.why!==x.why)){r.text=x.state;r.why=x.why;await put('recs',r)}}
+async function write(id){if(writing.has(id))return;writing.add(id);rows();
+  try{const x=(await call(conf,{do:'transcribe',id})).rec;await note(x);if(!mr)say(x.state==='done'?'लेखियो। धन्यवाद।':'आवाज सुरक्षित छ, तर अहिले लेख्न सकिएन।')}catch{if(!mr)say('आवाज सुरक्षित छ, तर अहिले लेख्न सकिएन।')}
+  writing.delete(id);rows()}
+async function check(){const ids=(await req(st('recs').getAll())).filter(r=>r.state==='sent'&&r.text!=='done').sort((a,b)=>b.start-a.start).map(r=>r.id).slice(0,100);
+  if(!ids.length)return;try{for(const x of (await call(conf,{do:'status',ids})).recs)await note(x);rows()}catch{}}
+/* Finish recordings cut short by a closed page or a flat battery, and clear old audio that Drive already has. */
+async function tidy(){
+  for(const r of await req(st('recs').getAll())){
+    if(r.state==='rec'&&r.id!==now?.id&&Date.now()-r.last>20000){if(await req(st('chunks').count(range(r.id)))){r.state='wait';await put('recs',r)}else await req(st('recs','readwrite').delete(r.id))}
+    if(r.state==='sent'&&!r.cleared&&Date.now()-r.sentAt>KEEP){await req(st('chunks','readwrite').delete(range(r.id)));r.cleared=true;await put('recs',r)}}
+}
+async function rows(){
+  const l=(await req(st('recs').getAll())).filter(r=>r.state!=='rec').sort((a,b)=>b.start-a.start).slice(0,40);
+  $('lh').hidden=!l.length;
+  $('rows').replaceChildren(...l.map(r=>{const d=document.createElement('div');d.className='r';const D=new Date(r.start);
+    const b=document.createElement('b');b.textContent=(r.chapter||'रेकर्ड')+(r.part>1?', भाग '+N(r.part):'');
+    const s=document.createElement('span');s.textContent=N(D.getMonth()+1+'/'+D.getDate()+' '+two(D.getHours())+':'+two(D.getMinutes()))+', '+clock(r.ms/1000)+', '+(r.state!=='sent'?(r.id===now2?'पठाउँदै':'पठाउन बाँकी'):r.text==='done'?'लेखियो':writing.has(r.id)||r.text==='working'?'लेख्दैछ':r.why==='silent'?'आवाज सुनिएन, लेखिएको छैन':'लेखिएको छैन, आवाज सुरक्षित छ');if(r.state==='sent')s.className=r.text==='done'?'ok':writing.has(r.id)||r.text==='working'?'':'bad';
+    d.append(b,s);if(!r.cleared){const p=document.createElement('button');p.textContent='सुन्नुहोस्';p.onclick=()=>play(r,p);d.append(p)}if(r.state==='sent'&&r.text!=='done'&&r.text!=='working'&&!writing.has(r.id)){const a=document.createElement('button');a.className='again';a.textContent='फेरि लेख्नुहोस्';a.onclick=()=>write(r.id);d.append(a)}return d}))
+}
+let url='',pb=null;
+async function play(r,p){const a=$('player');if(mr)return;if(pb===p&&!a.paused){a.pause();return}
+  a.pause();if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(await audio(r));a.src=url;pb=p;p.textContent='रोक्नुहोस्';a.onpause=a.onended=()=>p.textContent='सुन्नुहोस्';a.play().catch(()=>p.textContent='सुन्नुहोस्')}
+
+ui(false);say(READY);addEventListener('online',send);
+if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder){$('go').disabled=true;say('यो लिङ्क Safari मा खोल्नुहोस्।')}
+opened.then(async()=>{navigator.storage?.persist?.().catch(()=>{});await tidy();await rows();send();check();chaps();setInterval(async()=>{await tidy();send();if(!document.hidden)check()},30000)}).catch(()=>{$('go').disabled=true;say('यो पेज Private मोडमा चल्दैन। Safari मा सामान्य रूपमा खोल्नुहोस्।')});
+}
+}
+</script></body></html>
